@@ -208,3 +208,27 @@ if (!reduce && !touch) {
     });
   }, { passive: true });
 }
+
+// ramen ticket machine: pick services, the ticket writes the email
+(() => {
+  const box = document.querySelector('[data-ramen]'); if (!box) return;
+  const list = box.querySelector('[data-list]'), go = box.querySelector('[data-go]'), no = box.querySelector('[data-no]');
+  const btns = [...box.querySelectorAll('[data-item]')];
+  let n = 1;
+  const render = () => {
+    const picked = btns.filter(b => b.classList.contains('on')).map(b => b.dataset.item);
+    list.innerHTML = picked.length ? picked.map(p => `<li>${p}</li>`).join('') : '<li class="tk-empty">press a button. any button.</li>';
+    const subj = picked.length ? 'ramen order: ' + picked.join(' + ') : 'ramen order';
+    const body = 'hi aastha,\n\ni\'d like to order: ' + (picked.join(', ') || '...') + '\n\nbrand / account:\nwhat we need:\ntimeline:\n';
+    go.href = 'mailto:aastharajputwork@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  };
+  btns.forEach(b => b.addEventListener('click', () => {
+    if (b.classList.contains('rm-all')) { const on = !b.classList.contains('on'); btns.forEach(x => x.classList.toggle('on', on)); }
+    else { b.classList.toggle('on'); box.querySelector('.rm-all').classList.toggle('on', btns.filter(x => !x.classList.contains('rm-all')).every(x => x.classList.contains('on'))); }
+    b.setAttribute('aria-pressed', b.classList.contains('on'));
+    no.textContent = String(++n).padStart(3, '0');
+    render();
+  }));
+  btns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+  render();
+})();

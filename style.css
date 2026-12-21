@@ -483,3 +483,56 @@ h3{font-weight:700;font-size:20px;letter-spacing:-.02em}
   -webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
 .ht-hero{--m:url(assets/me/v3/blue-dress.webp);left:0;top:0;height:clamp(300px,46vh,440px);aspect-ratio:506/900}
 .ht-work{--m:url(assets/me/v3/street.webp);right:0;bottom:-80px;height:clamp(220px,22vw,320px);aspect-ratio:375/900;transform:rotate(4deg)}
+
+/* contact: headshot with a ramen bowl */
+.ct-head{display:grid;grid-template-columns:1fr minmax(0,420px);align-items:end;gap:30px}
+.ct-me{position:relative;margin:0 0 30px;justify-self:end;width:min(100%,380px)}
+.ct-photo{display:block;width:100%;height:auto;transform:rotate(2deg);filter:drop-shadow(0 24px 26px rgba(10,15,60,.3))}
+.ht-formal{--m:url(assets/me/v3/formal.webp);inset:0;transform:rotate(2deg)}
+.bowl{position:absolute;left:-12%;bottom:-12%;width:112%;overflow:visible;z-index:5;transform:rotate(-6deg);transition:transform .5s var(--ease)}
+.ct-me:hover .bowl{transform:rotate(-2deg) translateY(-6px)}
+.bowl path,.bowl ellipse,.bowl rect,.bowl circle{stroke:var(--ink);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob1);animation:boil .5s steps(1) infinite}
+.bowl .bowlbody{fill:var(--blue)}.bowl .stripe{fill:none;stroke:#fff;stroke-dasharray:2 10}
+.bowl .broth{fill:#f3c98b}.bowl .nood{fill:none;stroke:#f2d36b;stroke-width:5px}
+.bowl .nori{fill:#1f3a2a}.bowl .egg{fill:#fffaf0}.bowl .yolk{fill:#f6a300}
+.bowl .naruto{fill:#fff}.bowl .swirl{fill:none;stroke:#ff5a8a}
+.bowl .chop{fill:none;stroke:#b8742f;stroke-width:6px}
+.bowl .steam path{fill:none;stroke:#fff;stroke-width:4px;filter:drop-shadow(0 0 2px rgba(31,59,255,.5));animation:steam 2.8s ease-in-out infinite;opacity:0}
+.bowl .steam path:nth-child(2){animation-delay:.9s}.bowl .steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(20px)}40%{opacity:.95}100%{opacity:0;transform:translateY(-30px)}}
+.ct-hand{left:-34%;right:auto;top:30%;font-size:32px;transform:rotate(-8deg)}
+
+/* ramen ticket machine */
+.ramen{margin-top:14px;border-radius:26px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:stretch}
+.rm-tag{color:var(--blue)}
+.rm-h{font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:10px 0 20px}
+.rm-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rm-btns button{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s;min-height:76px}
+.rm-btns button b{font-weight:700;font-size:15px;line-height:1.15}
+.rm-btns button span{font-family:"Caveat",cursive;font-size:20px;color:var(--blue);line-height:1}
+.rm-btns button:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.rm-btns button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.rm-btns button.on{background:var(--blue);color:#fff;transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.rm-btns button.on span{color:#ffd84a}
+.ticket{position:relative;background:#fffdf6;color:var(--ink);padding:22px 22px 26px;border-radius:6px;transform:rotate(1.5deg);
+  box-shadow:0 20px 40px -18px rgba(10,15,60,.45);display:flex;flex-direction:column;gap:14px;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,#000) 0 100%/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 98%,#000) 0 100%/18px 100% repeat-x}
+.tk-top{font-size:12px;line-height:1.6;border-bottom:2px dashed rgba(10,15,60,.25);padding-bottom:12px;color:var(--ink-2)}
+.tk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1;font-family:var(--mono, monospace);font-size:14px}
+.tk-list li{display:flex;justify-content:space-between;gap:10px;animation:print .35s var(--ease) both}
+.tk-list li::after{content:"x1";color:var(--blue)}
+.tk-list .tk-empty{color:var(--ink-2);font-family:"Caveat",cursive;font-size:22px}
+.tk-list .tk-empty::after{content:none}
+@keyframes print{from{opacity:0;transform:translateY(-8px)}}
+.tk-go{display:block;text-align:center;background:var(--ink);color:#fff;font-weight:700;padding:14px;border-radius:999px;transition:transform .15s,background .2s}
+.tk-go:hover{background:var(--blue);transform:translateY(-2px)}
+.tk-go:active{transform:translateY(2px)}
+@media (max-width:1100px){.rm-btns{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:780px){
+  .ct-head{grid-template-columns:1fr}
+  .ct-me{justify-self:center;width:min(78%,300px);margin-top:10px}
+  .ct-hand{display:none}
+  .ramen{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.bowl *{animation:none!important}.bowl .steam path{opacity:.7}}
